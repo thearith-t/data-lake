@@ -1,0 +1,77 @@
+/*-- scss:defaults --*/
+$teal: #0f766e;
+$teal-light: #14b8a6;
+$teal-bg: #e6fffa;
+$red: #dc2626;
+$red-light: #f87171;
+$red-bg: #fef2f2;
+$dark: #1e293b;
+$gray: #64748b;
+
+$font-family-sans-serif: "Trebuchet MS", "Segoe UI", sans-serif;
+$presentation-font-size-root: 32px;
+$presentation-heading-color: $dark;
+$body-color: $dark;
+$link-color: $teal;
+
+/*-- scss:rules --*/
+.reveal h1, .reveal h2, .reveal h3 {
+  font-family: "Trebuchet MS", sans-serif;
+  color: $teal;
+  font-weight: 700;
+}
+
+.reveal h1 { border-bottom: 4px solid $red; padding-bottom: 0.2em; }
+
+.reveal .slide-number {
+  color: $gray;
+}
+
+/* Diagram boxes */
+.box {
+  border-radius: 10px;
+  padding: 0.6em 1em;
+  font-weight: 600;
+  display: inline-block;
+}
+.box-teal { background: $teal-bg; border: 2px solid $teal; color: $teal; }
+.box-red  { background: $red-bg; border: 2px solid $red; color: $red; }
+
+/* Callouts */
+.callout {
+  border-radius: 10px;
+  border-left: 6px solid $teal;
+  background: $teal-bg;
+  padding: 0.6em 1em;
+  margin: 0.5em 0;
+}
+.callout-red {
+  border-left: 6px solid $red;
+  background: $red-bg;
+}
+
+/* Code blocks */
+.reveal pre code {
+  border-radius: 8px;
+  font-size: 0.72em;
+}
+
+/* Mermaid diagrams: bigger, centered */
+.mermaid {
+  text-align: center;
+}
+
+/* Quiz / poll style */
+.quiz {
+  background: #fff7ed;
+  border: 2px dashed $red-light;
+  border-radius: 10px;
+  padding: 0.8em 1.2em;
+}
+
+/* Two-column layout helper */
+.columns2 {
+  display: flex;
+  gap: 2em;
+}
+.columns2 > div { flex: 1; }

@@ -1,0 +1,678 @@
+---
+title: "Data Lakes"
+subtitle: "Where Big Data Lives Before It's Used"
+format:
+  revealjs:
+    theme: [default, custom.scss]
+    slide-number: true
+    scrollable: true
+    center: false
+    transition: fade
+    footer: "PPIU - Sothearith Min"
+    mermaid:
+      theme: neutral
+execute:
+  echo: false
+  warning: false
+---
+
+## Why Are We Here? {.smaller}
+
+::: {.columns2}
+::: {}
+- Companies pull in data from **a lot of different places** — apps, sensors, logs, spreadsheets
+- A lot of it isn't tidy. Some has no fixed structure at all
+- Before anyone can decide what to do with it, there has to be **somewhere cheap to put it**
+- That place is what we call a **Data Lake**
+:::
+::: {}
+```{mermaid}
+%%{init: {'theme':'neutral'}}%%
+flowchart TB
+    A["App logs"] --> D["Data Lake"]
+    B["Sensor data"] --> D
+    C["Spreadsheets"] --> D
+    D --> E["Used later for<br/>analysis, ML, reports"]
+```
+:::
+:::
+
+---
+
+## The Problem: Data Comes in All Shapes
+
+A company gets data from **all over the place**, in **all kinds of formats**.
+
+```{mermaid}
+%%{init: {'theme':'neutral'}}%%
+flowchart LR
+    A["Sales database<br/>(tables)"] --> D["??"]
+    B["Website clicks<br/>(JSON)"] --> D
+    C["Security cameras<br/>(video)"] --> D
+    E["Customer emails<br/>(text)"] --> D
+```
+
+::: {.callout .callout-red}
+**The old way**
+Traditional databases assume the data is already organized. They struggle with video, raw text, or messy JSON.
+:::
+
+---
+
+## Where Does All This Data Come From?
+
+- **Apps and websites** — clicks, page views, purchases
+- **Sensors and devices** — temperature, location, machine readings
+- **Business systems** — sales records, invoices, HR data
+- **People** — emails, support tickets, documents
+
+::: {.callout}
+Most companies now generate more data than they can realistically organize as it comes in. A Data Lake gives that data a place to land.
+:::
+
+---
+
+## What Is a Data Lake?
+
+::: {.callout}
+**Definition:** a **Data Lake** is a storage system built to hold huge amounts of raw data, **in any format**, cheaply, until someone's ready to use it.
+:::
+
+::: {.columns2}
+::: {}
+**Stores anything**
+tables, JSON, images, video, text — none of it needs a fixed shape
+:::
+::: {}
+**Cheap and huge**
+made for holding massive volumes of data without a huge price tag
+:::
+:::
+
+---
+
+## A Simple Analogy
+
+Picture a Data Lake as a **big warehouse**.
+
+- Boxes, furniture, loose papers — you can dump it all in without sorting first
+- You only organize and label things once you actually need to find or use them
+
+```{mermaid}
+%%{init: {'theme':'neutral'}}%%
+flowchart LR
+    A["Stuff arrives"] --> B["Dump it in the warehouse"]
+    B --> C["Sort and label<br/>when you need it"]
+```
+
+---
+
+## Data Lake vs. Traditional Database
+
+| | Traditional Database | Data Lake |
+|---|---|---|
+| Structure required? | Yes — fixed columns | No — store raw, any format |
+| Cost at large scale | Expensive | Cheap |
+| Good for | Neat, everyday business data | Massive, mixed, raw data |
+| When you decide structure | **Before** storing | **After** storing |
+
+---
+
+## Why "Schema-on-Read" Matters
+
+::: {.callout}
+**Schema-on-read** — you don't decide how the data should be organized until you're actually ready to *read* it. Not when you first store it.
+:::
+
+```{mermaid}
+%%{init: {'theme':'neutral'}}%%
+flowchart LR
+    A["Raw data arrives"] --> B["Stored as-is,<br/>no structure yet"]
+    B --> C["You define structure<br/>later, when reading it"]
+```
+
+That's the reverse of a traditional database, which forces structure **before** anything gets stored.
+
+---
+
+## Why Data Lakes Matter for Big Data
+
+```{mermaid}
+%%{init: {'theme':'neutral'}}%%
+flowchart TB
+    A["Huge, messy,<br/>mixed data"] --> B{"Force it into<br/>neat tables now?"}
+    B -- "Too slow /<br/>loses information" --> C["Traditional database<br/>struggles"]
+    B -- "Just store it raw" --> D["Data Lake<br/>handles it easily"]
+```
+
+- Big data is often **too large** and **too messy** to clean up before it's even stored
+- A Data Lake lets a company **capture everything now**, and worry about how to use it later
+
+---
+
+## The Three Big Benefits
+
+1. **Flexibility** — store any type of data, no format restrictions
+2. **Scale** — built to hold huge volumes without breaking the budget
+3. **Keep everything** — nothing gets thrown out just because it doesn't fit neatly today
+
+::: {.callout}
+You never really know which bit of "messy" data will turn out to be useful later — a Data Lake means you don't have to make that call up front.
+:::
+
+---
+
+## Quick Check 1
+
+::: {.quiz}
+**Q:** Why can a Data Lake store video files, JSON, and spreadsheets all together, while a traditional database usually can't?
+
+A) A Data Lake compresses everything into one format
+B) A Data Lake doesn't require a fixed structure before storing data
+C) A Data Lake deletes anything that isn't a table
+D) A Data Lake only works with small files
+
+**Answer: B** — no fixed shape is required up front.
+:::
+
+---
+
+## Where Does It Fit in a Big Data Pipeline?
+
+```{mermaid}
+%%{init: {'theme':'neutral'}}%%
+flowchart LR
+    A["Raw sources<br/>(apps, sensors, logs)"] --> B["Data Lake<br/>(raw storage)"]
+    B --> C["Processing<br/>(e.g. Spark)"]
+    C --> D["Clean, structured data<br/>(Data Warehouse)"]
+    D --> E["Reports, dashboards,<br/>machine learning"]
+```
+
+::: {.callout}
+The Data Lake is the **first stop** — where raw data lands and sits until it's needed.
+:::
+
+---
+
+## Step 1: Ingestion — Getting Data In
+
+**Ingestion** is just the process of bringing data into the lake from wherever it originates.
+
+- Batch: loading files on a schedule (e.g. once a day)
+- Streaming: data flows in continuously, as it happens (e.g. live clicks)
+
+::: {.callout}
+Either way, the data usually lands in the lake **as-is** — nothing gets cleaned yet.
+:::
+
+---
+
+## Step 2: Storage — Just Let It Sit
+
+Once it's ingested, the data sits in storage, organized into folders, waiting until someone needs it.
+
+```{mermaid}
+%%{init: {'theme':'neutral'}}%%
+flowchart LR
+    A["Data arrives"] --> B["Stored in folders,<br/>raw format"]
+    B --> C["Waits until needed"]
+```
+
+Nothing gets discarded here, not even data nobody has touched yet.
+
+---
+
+## Step 3: Processing — Cleaning It Up
+
+Later on, tools like **PySpark** pull the raw data out of the lake, clean it up, and reshape it into something usable.
+
+```{.python}
+raw = spark.read.json("datalake/raw/clicks/")
+clean = raw.filter(raw.user_id.isNotNull())
+```
+
+This is the stage where the raw, messy data starts turning into something organized.
+
+---
+
+## Step 4: Consumption — Using the Data
+
+Once it's cleaned, the data is ready for:
+
+- Dashboards and reports
+- Machine learning models
+- Business decisions
+
+::: {.callout}
+This is the payoff. Every earlier stage exists to get here: **usable, trustworthy data**.
+:::
+
+---
+
+## Data Lake vs. Data Warehouse
+
+::: {.columns2}
+:::{.callout}
+**Data Lake**
+Raw, any format, cheap, flexible — the "before" stage
+:::
+:::{.callout .callout-red}
+**Data Warehouse**
+Clean, organized, structured — the "after" stage, ready for reports
+:::
+:::
+
+```{mermaid}
+%%{init: {'theme':'neutral'}}%%
+flowchart LR
+    A["Data Lake<br/>(raw)"] --> B["Cleaning & processing"] --> C["Data Warehouse<br/>(organized)"]
+```
+
+---
+
+## Can You Have Both?
+
+Yes, and a lot of companies run **both**:
+
+- The **lake** holds everything raw, just in case it turns out to be useful
+- The **warehouse** holds the polished version, ready for quick reporting
+
+::: {.callout}
+Running both used to mean maintaining two separate systems, until a newer idea came along.
+:::
+
+---
+
+## What Is a Lakehouse?
+
+::: {.callout}
+A **Lakehouse** combines the flexibility of a Data Lake with the structure and speed of a Data Warehouse, all in one system.
+:::
+
+```{mermaid}
+%%{init: {'theme':'neutral'}}%%
+flowchart LR
+    A["Data Lake<br/>(flexible, cheap)"] --> C["Lakehouse"]
+    B["Data Warehouse<br/>(structured, fast)"] --> C
+```
+
+Tools like **Delta Lake** (used with Spark) are built to make this work.
+
+---
+
+## Quick Check 2
+
+::: {.quiz}
+**Q:** What's the main difference between a Data Lake and a Data Warehouse?
+
+A) A Data Lake is smaller
+B) A Data Warehouse only works with images
+C) A Data Lake stores raw data; a Data Warehouse stores cleaned, structured data
+D) There is no real difference
+
+**Answer: C**
+:::
+
+---
+
+## What Actually Stores a Data Lake?
+
+There's no special hardware involved — a Data Lake is usually just **cheap, large-scale file storage**, plus some organization layered on top.
+
+::: {.callout}
+Under the hood, a Data Lake is often just **a giant folder of files**, arranged in a way that makes them easy to find and process later.
+:::
+
+---
+
+## Object Storage, Explained
+
+Most Data Lakes are built on **object storage** — a way of storing files (called "objects") at massive scale, without needing the traditional folder structure underneath.
+
+```{mermaid}
+%%{init: {'theme':'neutral'}}%%
+flowchart LR
+    A["File 1"] --> S["Object Storage"]
+    B["File 2"] --> S
+    C["File 3"] --> S
+```
+
+Think of it like an endless, cheap filing cabinet sitting in the cloud.
+
+---
+
+## Common Data Lake Storage Options
+
+- **Amazon S3** — the most common choice in the cloud
+- **Azure Data Lake Storage**
+- **Google Cloud Storage**
+- **HDFS** — an older, on-premise option (Hadoop's own storage system)
+
+::: {.callout}
+Most modern Data Lakes live in the cloud, since it's cheaper and easier to scale than managing your own servers.
+:::
+
+---
+
+## File Formats Inside a Data Lake
+
+Not every file format inside a lake is equally good for later processing:
+
+- **CSV / JSON** — simple, human-readable, but slower to process at scale
+- **Parquet / ORC** — compressed, column-based formats built for speed (a common choice for big data tools like Spark)
+
+---
+
+## Structured, Semi-Structured, Unstructured
+
+| Type | Example | Has fixed columns? |
+|---|---|---|
+| Structured | Sales table | Yes |
+| Semi-structured | JSON, logs | Partly |
+| Unstructured | Videos, images, text | No |
+
+::: {.callout}
+A Data Lake is one of the few places that can hold **all three types together** without a fuss.
+:::
+
+---
+
+## A Common Pattern: Raw → Clean → Ready
+
+Many teams break their Data Lake into stages, so it's obvious what's been processed and what hasn't:
+
+```{mermaid}
+%%{init: {'theme':'neutral'}}%%
+flowchart LR
+    A["Bronze<br/>(raw, untouched)"] --> B["Silver<br/>(cleaned, filtered)"] --> C["Gold<br/>(ready for reports/ML)"]
+```
+
+::: {.callout}
+This naming comes from tools like **Databricks**, but the underlying idea is straightforward: raw data gets a little cleaner at each stage of the pipeline.
+:::
+
+---
+
+## Bronze Zone
+
+- Holds the data **exactly as it arrived** — untouched
+- Nothing gets deleted or filtered here
+- Works as a safety net — if something goes wrong downstream, you can always start over from here
+
+---
+
+## Silver Zone
+
+- Data has been **cleaned up**: broken rows removed, formats fixed
+- Different sources may get **combined** here
+- Still fairly detailed, not yet simplified for reporting
+
+---
+
+## Gold Zone
+
+- Data is now **summarized and organized**, ready for direct use
+- This is what feeds dashboards, reports, and machine learning models
+- The finished product of the pipeline
+
+---
+
+## Quick Check 3
+
+::: {.quiz}
+**Q:** In the Bronze / Silver / Gold pattern, which zone holds the data exactly as it first arrived?
+
+A) Gold
+B) Silver
+C) Bronze
+D) None of them — it's cleaned immediately
+
+**Answer: C** — Bronze keeps the raw, untouched version.
+:::
+
+---
+
+## Who Uses a Data Lake?
+
+- **Data engineers** — build and maintain the pipeline that feeds the lake
+- **Data scientists** — pull raw data for experiments and models
+- **Analysts** — work with the cleaned (Gold) data for reports
+
+::: {.callout}
+Different people tend to work at different "zones" of the lake, depending on what they actually need.
+:::
+
+---
+
+## Example: Streaming Company
+
+A video streaming service collects:
+
+- What people watch, when, and for how long
+- Device and connection info
+- Search queries
+
+All of that raw activity lands in a Data Lake first. It gets processed later to power recommendations.
+
+---
+
+## Example: Ride-Sharing App
+
+A ride-sharing company collects:
+
+- GPS locations from drivers and riders
+- Trip requests and cancellations
+- App crash logs
+
+This messy, high-volume data goes straight into a Data Lake, since forcing it into neat tables right away would be too slow.
+
+---
+
+## Example: Bank / Finance
+
+A bank collects:
+
+- Transaction records
+- Fraud detection signals
+- Customer support chat logs
+
+::: {.callout}
+Even heavily regulated industries rely on Data Lakes — usually with extra layers of security and access control on top.
+:::
+
+---
+
+## The Danger: Data Swamp
+
+::: {.callout .callout-red}
+If a Data Lake isn't organized or documented, it can turn into a **Data Swamp** — a huge pile of data that nobody understands or trusts anymore.
+:::
+
+```{mermaid}
+%%{init: {'theme':'neutral'}}%%
+flowchart LR
+    A["Data Lake"] -->|"No organization<br/>or documentation"| B["Data Swamp ⚠️"]
+```
+
+---
+
+## How to Avoid a Data Swamp
+
+- Keep clear **zones** (Bronze/Silver/Gold)
+- Track **what's inside** using a catalog
+- Label data with **metadata** (what it is, where it came from)
+- Assign clear **ownership** — someone responsible for each dataset
+
+---
+
+## Data Catalogs — Keeping Track of What's Inside
+
+::: {.callout}
+A **Data Catalog** works like a search engine or index for your Data Lake — it tells you what datasets exist, and where to find them.
+:::
+
+Without one, a large lake becomes nearly impossible to navigate — nobody remembers what's stored where.
+
+---
+
+## Metadata — Labels for Your Data
+
+**Metadata** is data about the data. A few examples:
+
+- Where a file came from
+- When it was created
+- What columns or fields it contains
+
+::: {.callout}
+Good metadata is what turns a pile of files into something people can actually search and trust.
+:::
+
+---
+
+## Security & Access Control
+
+Not everyone should be able to see everything in a Data Lake, especially sensitive data like financial records or personal info.
+
+- Set permissions on who can read which data, usually based on **role**
+- Encrypt sensitive files
+- Track who accessed what, and when
+
+```{mermaid}
+%%{init: {'theme':'neutral'}}%%
+flowchart TB
+    A["Data Lake"] --> B["Analysts:<br/>Gold zone only"]
+    A --> C["Data Engineers:<br/>All zones"]
+```
+
+---
+
+## Quick Check 4
+
+::: {.quiz}
+**Q:** What is a "Data Swamp"?
+
+A) A backup copy of the Data Lake
+B) A disorganized, poorly documented Data Lake nobody trusts
+C) A faster version of a Data Lake
+D) A type of database
+
+**Answer: B**
+:::
+
+---
+
+## Data Lakes and Machine Learning
+
+Machine learning models need **a lot of raw, historical data** to learn from, and that's exactly what a Data Lake is built to hold.
+
+```{mermaid}
+%%{init: {'theme':'neutral'}}%%
+flowchart LR
+    A["Data Lake"] --> B["Feature engineering"] --> C["Model training"] --> D["Predictions"]
+```
+
+Without a lake full of raw history, there's often not enough data to train a solid model.
+
+---
+
+## Data Lakes and PySpark — How They Connect
+
+PySpark is one of the go-to tools for **reading and processing** data that's sitting in a Data Lake.
+
+```{.python}
+df = spark.read.parquet("s3://my-datalake/silver/transactions/")
+result = df.groupBy("region").sum("amount")
+```
+
+::: {.callout}
+The Data Lake is *where the data lives*. PySpark is *how you clean and analyze it*.
+:::
+
+---
+
+## Common Data Lake Tools
+
+- **Storage:** Amazon S3, Azure Data Lake Storage, Google Cloud Storage, HDFS
+- **Processing:** PySpark, Databricks
+- **Cataloging:** AWS Glue Catalog, Unity Catalog
+- **Lakehouse format:** Delta Lake, Apache Iceberg, Apache Hudi
+
+---
+
+## Cloud vs. On-Premise Data Lakes
+
+| | Cloud | On-Premise |
+|---|---|---|
+| Setup effort | Low — provider handles it | High — you manage servers |
+| Scaling | Easy, on demand | Requires buying more hardware |
+| Common today? | Yes, most common | Mostly older/legacy setups |
+
+---
+
+## Cost: Why Data Lakes Are Cheap
+
+- Object storage (like S3) costs very little per gigabyte
+- You only pay for what you store — no need to buy expensive servers upfront
+- Processing power (like Spark) only gets used when a job actually runs
+
+::: {.callout}
+This "pay for what you use" model is a big reason Data Lakes caught on for big data.
+:::
+
+---
+
+## Common Mistakes Beginners Make
+
+- Dumping data in with **no organization** — this is how a Data Swamp starts
+- Forgetting to track **where data came from**
+- Skipping **access controls** on sensitive data
+- Treating the lake as a permanent mess instead of a proper pipeline
+
+---
+
+## Best Practices for a Healthy Data Lake
+
+1. Use clear **zones** (Bronze/Silver/Gold)
+2. Keep a **catalog** of what's stored
+3. Add **metadata** to every dataset
+4. Set proper **access controls**
+5. Regularly clean up unused or duplicate data
+
+---
+
+## Putting It All Together
+
+```{mermaid}
+%%{init: {'theme':'neutral'}}%%
+flowchart TB
+    A["Raw data sources"] --> B["Data Lake<br/>(Bronze)"]
+    B --> C["Processing with PySpark<br/>(Silver)"]
+    C --> D["Ready for use<br/>(Gold)"]
+    D --> E["Reports, dashboards, ML"]
+```
+
+Every piece of this exists for one reason: to safely hold **all** of a company's data until it's ready to become something useful.
+
+---
+
+## Key Takeaways
+
+1. A **Data Lake** stores huge amounts of raw data, in **any format**, cheaply
+2. It solves the problem of messy, mixed, oversized data that doesn't fit neat tables
+3. It sits at the **start** of a big data pipeline, before tools like PySpark clean and organize things
+4. A **Data Warehouse** is the polished, structured version that usually comes *after* the lake
+5. Good organization (zones, catalogs, metadata) is what keeps a lake from turning into a swamp
+
+---
+
+## Resources
+
+- [What is a Data Lake? (AWS)](https://aws.amazon.com/what-is/data-lake/)
+- [Data Lake vs Data Warehouse (Databricks)](https://www.databricks.com/discover/data-lakes)
+- [Azure Data Lake Storage Overview](https://learn.microsoft.com/en-us/azure/storage/blobs/data-lake-storage-introduction)
+
+---
+
+## Thank You! {.center}
+
+**Questions?**
